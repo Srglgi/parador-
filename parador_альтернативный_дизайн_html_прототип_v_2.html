@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Parador — премиальный ламинат | Альтернативный дизайн V2</title>
+  <meta name="description" content="Parador: коллекции Basic 400 M4V и Classic 1050. История, преимущества, каталог декоров и раздел 'Где купить' с картой дилеров. Альтернативный дизайн сайта в стиле quiet luxury." />
+  <style>
+    :root{
+      /* Светлый премиум-вариант с графитовым акцентом */
+      --bg:#0E0F10;            /* общий фон страницы (тёмно-графитовый) */
+      --panel:#141618;         /* панели/карточки */
+      --panel-2:#191C1F;       /* вторичные панели */
+      --ink:#EAECEE;           /* основной текст */
+      --ink-2:#B9C0C5;         /* вторичный текст */
+      --line:#2B3035;          /* разделитель */
+      --accent:#CFB07C;        /* тёплое золото-дуб */
+      --accent-2:#9AA6B2;      /* холодный металл */
+      --radius:18px;           /* общий радиус */
+      --w:1200px;              /* контейнер */
+      --shadow:0 6px 24px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial; background:radial-gradient(1200px 700px at 50% -10%, #1B1F23 0%, var(--bg) 55%); color:var(--ink); line-height:1.6}
+    img{max-width:100%; display:block}
+    a{color:inherit; text-decoration:none}
+    .container{width:100%; max-width:var(--w); margin:0 auto; padding:0 24px}
+    .section{padding:96px 0}
+    .h1{font-size:56px; line-height:1.08; font-weight:800; letter-spacing:.02em; margin:0 0 12px}
+    .h2{font-size:40px; line-height:1.2; font-weight:700; margin:0 0 12px}
+    .lead{font-size:20px; color:var(--ink-2)}
+    .muted{color:var(--ink-2)}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:14px 22px; border-radius:14px; border:1px solid var(--accent); color:var(--ink); background:linear-gradient(180deg, rgba(207,176,124,.08), rgba(207,176,124,.02)); box-shadow:inset 0 0 0 1px rgba(255,255,255,.04); transition:.25s}
+    .btn:hover{background:linear-gradient(180deg, rgba(207,176,124,.22), rgba(207,176,124,.06)); transform:translateY(-1px)}
+    .btn--ghost{border-color:#ffffff33; background:transparent}
+
+    /* Header */
+    header{position:sticky; top:0; z-index:100; backdrop-filter:saturate(130%) blur(8px); background:rgba(14,15,16,.72); border-bottom:1px solid var(--line)}
+    .nav{height:72px; display:flex; align-items:center; justify-content:space-between}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.08em}
+    .brand .mark{width:22px; height:22px; border-radius:6px; background:conic-gradient(from 240deg, var(--accent), #E6D1A9, var(--accent)); box-shadow:0 0 0 1px #000 inset}
+    .nav a{padding:10px 12px; color:var(--ink-2)}
+    .nav a:hover{color:var(--ink)}
+
+    /* HERO V2 — видеофон + стекло панель */
+    .hero{position:relative; min-height:92vh; display:grid; place-items:center; overflow:hidden}
+    .hero video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(.42) saturate(.9) contrast(1.05)}
+    .glass{position:relative; z-index:2; width:min(100%, 980px); border-radius:22px; padding:36px 36px; background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); border:1px solid #ffffff22; box-shadow:var(--shadow)}
+    .glass .actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:18px}
+
+    /* RIBBON — бегущая лента преимуществ */
+    .ribbon{border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(0,0,0,.08)); overflow:hidden}
+    .ribbon__track{display:flex; gap:36px; padding:12px 0; white-space:nowrap; animation:marquee 28s linear infinite}
+    .chip{display:inline-flex; align-items:center; gap:10px; padding:8px 14px; border:1px solid #ffffff22; border-radius:999px; background:rgba(255,255,255,.03)}
+    .chip svg{width:18px; height:18px; stroke:var(--ink); fill:none; opacity:.9}
+    @keyframes marquee{from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* SPLIT CARDS — коллекции в плитках */
+    .tiles{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px}
+    .tile{display:grid; grid-template-rows:200px auto; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow)}
+    .tile .ph{background:linear-gradient(135deg, #22262B, #161A1E); position:relative}
+    .tile .ph::after{content:""; position:absolute; inset:auto 0 0 0; height:40%; background:linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.35))}
+    .tile .body{padding:20px}
+    .badge{display:inline-block; padding:6px 10px; border-radius:999px; border:1px solid var(--accent); color:var(--accent); font-size:12px; letter-spacing:.04em}
+
+    /* CATALOG GRID — карточки декоративов с контрастными шапками */
+    .grid{display:grid; gap:22px}
+    .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .card{background:var(--panel-2); border:1px solid var(--line); border-radius:20px; overflow:hidden; box-shadow:var(--shadow)}
+    .card__media{aspect-ratio:4/3; background:linear-gradient(135deg,#2A2F34,#20252A)}
+    .card__body{padding:18px}
+    .tags{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0}
+    .tag{padding:6px 10px; border-radius:999px; border:1px solid #ffffff22; color:var(--ink-2); font-size:12px}
+
+    /* MASONRY GALLERY — простая псевдо-каменная сетка */
+    .masonry{columns:3 320px; column-gap:16px}
+    .masonry .m{break-inside:avoid; margin-bottom:16px; background:var(--panel); border:1px solid var(--line); border-radius:16px; aspect-ratio:4/3}
+
+    /* TESTIMONIALS — узкий слайдер-лента */
+    .tape{display:flex; gap:16px; overflow:auto; scroll-snap-type:x mandatory}
+    .tape .t{min-width:46%; scroll-snap-align:center; background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:18px}
+
+    /* DEALERS MAP */
+    .map{height:520px; border:1px solid var(--line); border-radius:20px; background:linear-gradient(135deg,#1C2024,#14181B)}
+    .dealerlist{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:14px}
+    .dealer{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px}
+
+    /* FORMS */
+    form{display:grid; gap:12px}
+    input, textarea{background:#111417; color:var(--ink); border:1px solid var(--line); border-radius:14px; padding:12px 14px; font-size:16px}
+    textarea{min-height:120px}
+
+    /* FOOTER */
+    footer{border-top:1px solid var(--line); padding:28px 0; color:var(--ink-2)}
+
+    /* Responsive */
+    @media (max-width: 1024px){
+      .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .tiles{grid-template-columns:1fr}
+      .tape .t{min-width:70%}
+      .dealerlist{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media (max-width: 640px){
+      .h1{font-size:40px}
+      .h2{font-size:28px}
+      .grid-3{grid-template-columns:1fr}
+      .tape .t{min-width:86%}
+      .dealerlist{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="mark"></span><span>PARADOR</span></div>
+      <nav>
+        <a href="#about">О бренде</a>
+        <a href="#collections">Коллекции</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#dealers" class="btn">Где купить</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO V2 -->
+  <section class="hero">
+    <video autoplay muted loop playsinline aria-label="Фоновое видео пола Parador">
+      <source src="" type="video/mp4" />
+    </video>
+    <div class="glass container">
+      <h1 class="h1">Премиальный ламинат Parador</h1>
+      <p class="lead">Коллекции <strong>Basic 400 M4V</strong> и <strong>Classic 1050</strong>. Немецкое качество, фаска 4V, водостойкость и совместимость с тёплым полом. Стиль quiet luxury с 1977 года.</p>
+      <div class="actions">
+        <a href="#catalog" class="btn">Каталог декоров</a>
+        <a href="#dealers" class="btn btn--ghost">Где купить</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIBBON ADVANTAGES -->
+  <div class="ribbon" aria-hidden="false">
+    <div class="ribbon__track">
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M8 12l2 2 4-4"/></svg>Немецкое качество</span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7.5 6 10a6 6 0 1 1-12 0c0-2.5 3-6 6-10z"/></svg>Водостойкость 24 ч</span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M7 8c2 2 0 4 2 6"/><path d="M12 8c2 2 0 4 2 6"/><path d="M17 8c2 2 0 4 2 6"/></svg>Тёплый пол</span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M4 4h8v8H4z"/><path d="M12 12l8 8"/></svg>Фаска 4V</span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M12 2l7 4v6c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/></svg>Гарантия до 25 лет</span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M12 21c-4-2-7-5-7-10a7 7 0 0 1 14 0c0 5-3 8-7 10z"/></svg>Экологичность</span>
+      <!-- повтор для бесконечной ленты -->
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M8 12l2 2 4-4"/></svg>Немецкое качество</span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7.5 6 10a6 6 0 1 1-12 0c0-2.5 3-6 6-10z"/></svg>Водостойкость 24 ч</span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M7 8c2 2 0 4 2 6"/><path d="M12 8c2 2 0 4 2 6"/><path d="M17 8c2 2 0 4 2 6"/></svg>Тёплый пол</span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M4 4h8v8H4z"/><path d="M12 12l8 8"/></svg>Фаска 4V</span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M12 2l7 4v6c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/></svg>Гарантия до 25 лет</span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M12 21c-4-2-7-5-7-10a7 7 0 0 1 14 0c0 5-3 8-7 10z"/></svg>Экологичность</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <h2 class="h2">Parador — c 1977 года</h2>
+      <p class="lead">Немецкий бренд с историей: инженерная точность, экологичные материалы и премиальный дизайн. Наши коллекции создают долговечный комфорт в интерьерах по всему миру.</p>
+    </div>
+  </section>
+
+  <!-- COLLECTION TILES -->
+  <section class="section" id="collections">
+    <div class="container tiles">
+      <article class="tile">
+        <div class="ph" aria-label="Basic 400 M4V — визуал"></div>
+        <div class="body">
+          <span class="badge">Basic 400 M4V</span>
+          <h3 style="margin:10px 0 6px; font-size:28px">Доступный премиум</h3>
+          <p class="muted">Широкая планка 1285×194×8 мм, фаска 4V, защита от влаги. Идеально для современного интерьера.</p>
+          <div style="margin-top:12px"><a class="btn" href="#catalog">Посмотреть декоры</a></div>
+        </div>
+      </article>
+      <article class="tile">
+        <div class="ph" aria-label="Classic 1050 — визуал"></div>
+        <div class="body">
+          <span class="badge">Classic 1050</span>
+          <h3 style="margin:10px 0 6px; font-size:28px">Премиум‑класс</h3>
+          <p class="muted">Aqua Proof основа, фаска 4V, устойчивость к износу и влаге. Для жилых и коммерческих пространств.</p>
+          <div style="margin-top:12px"><a class="btn" href="#catalog">Посмотреть декоры</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CATALOG GRID -->
+  <section class="section" id="catalog">
+    <div class="container">
+      <h2 class="h2">Каталог декоров</h2>
+      <p class="muted">Выберите декор и найдите ближайший шоурум.</p>
+      <div class="grid grid-3" style="margin-top:18px">
+        <!-- CARD 1 -->
+        <article class="card" itemscope itemtype="https://schema.org/Product">
+          <div class="card__media" itemprop="image" aria-label="Classic 1050 Oak Studio"></div>
+          <div class="card__body">
+            <span class="badge" itemprop="brand">Parador</span>
+            <h3 style="margin:8px 0 4px" itemprop="name">Classic 1050 Oak Studio</h3>
+            <p class="muted" itemprop="description">1285×194×8 мм • фаска 4V • Aqua Proof • тёплый пол</p>
+            <div class="tags">
+              <span class="tag">Classic 1050</span>
+              <span class="tag">Light</span>
+              <span class="tag">Plank</span>
+            </div>
+            <a class="btn" href="#dealers">Посмотреть в шоуруме</a>
+          </div>
+        </article>
+        <!-- CARD 2 -->
+        <article class="card" itemscope itemtype="https://schema.org/Product">
+          <div class="card__media" aria-label="Basic 400 Oak Sierra"></div>
+          <div class="card__body">
+            <span class="badge" itemprop="brand">Parador</span>
+            <h3 style="margin:8px 0 4px" itemprop="name">Basic 400 M4V Oak Sierra</h3>
+            <p class="muted" itemprop="description">1285×194×8 мм • фаска 4V • защита от влаги • тёплый пол</p>
+            <div class="tags">
+              <span class="tag">Basic 400</span>
+              <span class="tag">Medium</span>
+              <span class="tag">Plank</span>
+            </div>
+            <a class="btn" href="#dealers">Посмотреть в шоуруме</a>
+          </div>
+        </article>
+        <!-- CARD 3 -->
+        <article class="card" itemscope itemtype="https://schema.org/Product">
+          <div class="card__media" aria-label="Classic 1050 Oak Infinity"></div>
+          <div class="card__body">
+            <span class="badge" itemprop="brand">Parador</span>
+            <h3 style="margin:8px 0 4px" itemprop="name">Classic 1050 Oak Infinity</h3>
+            <p class="muted" itemprop="description">1285×194×8 мм • фаска 4V • Aqua Proof • тёплый пол</p>
+            <div class="tags">
+              <span class="tag">Classic 1050</span>
+              <span class="tag">Medium</span>
+              <span class="tag">Plank</span>
+            </div>
+            <a class="btn" href="#dealers">Посмотреть в шоуруме</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MASONRY GALLERY -->
+  <section class="section" id="gallery">
+    <div class="container">
+      <h2 class="h2">Интерьеры</h2>
+      <div class="masonry" style="margin-top:16px">
+        <div class="m" aria-label="Интерьер 1"></div>
+        <div class="m" style="aspect-ratio:3/4" aria-label="Интерьер 2"></div>
+        <div class="m" aria-label="Интерьер 3"></div>
+        <div class="m" aria-label="Интерьер 4"></div>
+        <div class="m" style="aspect-ratio:16/10" aria-label="Интерьер 5"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS TAPE -->
+  <section class="section" id="testimonials">
+    <div class="container">
+      <h2 class="h2">Отзывы</h2>
+      <div class="tape" style="margin-top:16px">
+        <div class="t"><p>«Classic 1050 на тёплом полу чувствуется идеально — стыки ровные, текстура натуральная.»</p><p class="muted">— Алексей, Москва</p></div>
+        <div class="t"><p>«Basic 400 оказался отличным выбором: цена/качество и очень красивый дуб Sierra.»</p><p class="muted">— Екатерина, СПб</p></div>
+        <div class="t"><p>«Сборка замка аккуратная, фаска 4V добавляет глубины. Рекомендую Parador.»</p><p class="muted">— Дмитрий, Казань</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEALERS / WHERE TO BUY -->
+  <section class="section" id="dealers">
+    <div class="container">
+      <h2 class="h2">Где купить</h2>
+      <p class="muted">Найдите ближайшего официального дилера или шоурум Parador.</p>
+      <div class="map" id="map">
+        <!-- Вставьте iframe своей карты: Google My Maps / Яндекс Конструктор карт -->
+        <!-- <iframe src="" width="100%" height="100%" style="border:0; border-radius:20px"></iframe> -->
+      </div>
+      <div class="dealerlist">
+        <div class="dealer"><strong>Шоурум — Москва</strong><br><span class="muted">ул. Примерная, 1 • +7 900 000‑00‑00</span></div>
+        <div class="dealer"><strong>Официальный дилер — СПб</strong><br><span class="muted">пр. Образцовый, 10 • +7 900 111‑11‑11</span></div>
+        <div class="dealer"><strong>Дилер — Новосибирск</strong><br><span class="muted">ул. Интерьерная, 5 • +7 900 222‑22‑22</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTS -->
+  <section class="section" id="contacts">
+    <div class="container">
+      <h2 class="h2">Связаться с нами</h2>
+      <div style="display:grid; grid-template-columns:1.1fr .9fr; gap:24px; align-items:start; margin-top:12px">
+        <form>
+          <input type="text" placeholder="Имя" required />
+          <input type="tel" placeholder="Телефон / WhatsApp" required />
+          <textarea placeholder="Сообщение"></textarea>
+          <div style="display:flex; gap:12px; flex-wrap:wrap">
+            <button class="btn" type="submit">Отправить</button>
+            <a class="btn btn--ghost" href="https://wa.me/79000000000" target="_blank" rel="noopener">Написать в WhatsApp</a>
+          </div>
+        </form>
+        <div>
+          <div style="font-weight:700; margin-bottom:6px">Офис / шоурум</div>
+          <p class="muted">Россия, Москва, ул. Примерная, 1<br/>Пн–Сб 10:00–20:00</p>
+          <div class="card__media" aria-label="Мини-карта или фото офиса"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap">
+      <div class="muted">© 1977—2025 Parador. Все права защищены.</div>
+      <div class="muted">Демонстрационный макет V2. Замените плейсхолдеры на официальные фото/видео.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Небольшие интеракции: подсветка при скролле + плавные появления
+    const io = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.style.opacity=1; e.target.style.transform='none'; }
+      })
+    }, {threshold:.12});
+    document.querySelectorAll('.section, .tile, .card, .t').forEach(el=>{el.style.opacity=.001; el.style.transform='translateY(14px)'; io.observe(el)});
+  </script>
+</body>
+</html>
